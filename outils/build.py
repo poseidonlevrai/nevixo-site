@@ -50,6 +50,26 @@ PROJETS = [
         ],
         "note": "Site de démonstration : aucun commerce réel, aucun client inventé.",
     },
+    {
+        "nom": "Garage Delorme",
+        "secteur": "Garage automobile",
+        "ville": "Établissement fictif",
+        "statut": "Maquette",
+        "url": "https://garage-delorme.netlify.app/",
+        "img_desktop": "assets/img/garage-desktop.webp",
+        "img_desktop_fallback": "assets/img/garage-desktop.jpg",
+        "img_mobile": "assets/img/garage-mobile.webp",
+        "alt": "Page d’accueil de la maquette Garage Delorme, garage automobile",
+        "resume": "Un site de garage pensé pour faire venir à l’atelier : on estime le prix de son entretien en quelques clics, on parcourt les véhicules d’occasion et on réserve un créneau sans avoir à téléphoner.",
+        "features": [
+            "Devis express : estimation de prix interactive",
+            "Prise de rendez-vous avec choix du jour et du créneau",
+            "Catalogue de véhicules d’occasion avec filtres et tri",
+            "Statut « ouvert / fermé » et horaires en direct",
+            "Diaporama plein écran et animations soignées",
+        ],
+        "note": "Établissement fictif créé pour montrer notre savoir-faire.",
+    },
 ]
 
 # ------------------------------------------------------------------ ICÔNES (style Lucide)
