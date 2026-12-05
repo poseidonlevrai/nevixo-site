@@ -18,6 +18,7 @@ CONFIG = {
     "tva": "TVA non applicable, article 293 B du Code général des impôts",
     "cp": "76240",
     "ville": "Le Mesnil-Esnard",
+    "ville_au": "au Mesnil-Esnard",
     "region": "Normandie",
     "email": "nevixo.web@gmail.com",
     "tel": "06 49 58 18 55",
@@ -239,7 +240,7 @@ FAQ = [
     ("Et si j’ai besoin de plus qu’un site vitrine ?",
      "Pages supplémentaires, réservation en ligne, boutique… Décrivez-nous votre projet : nous vous préparons un <a href=\"contact.html?objet=devis\">devis gratuit</a> et sans engagement."),
     ("Vous vous déplacez ?",
-     f"Oui. Nous sommes basés au {C['ville']} et nous nous déplaçons en Normandie pour un premier rendez-vous. On peut aussi faire le point par téléphone ou en visio."),
+     f"Oui. Nous sommes basés {C['ville_au']} et nous nous déplaçons en Normandie pour un premier rendez-vous. On peut aussi faire le point par téléphone ou en visio."),
     ("Est-ce que vous me garantissez la première place sur Google ?",
      "Non, et personne ne peut honnêtement le garantir. En revanche, votre site est construit dès le départ pour être bien compris par Google : titres, descriptions, informations locales, vitesse et mobile."),
 ]
@@ -395,7 +396,7 @@ def page_index():
     <div class="about-text reveal">
       <span class="sec-num">05 — Qui sommes-nous</span>
       <h2 style="margin-top:14px">Un interlocuteur unique, <span class="accent">près de chez vous.</span></h2>
-      <p>Nevixo, c’est <strong>{C['owner']}</strong>, développeur web installé au {C['ville']}, sur le plateau Est de Rouen. Nous créons des sites pour les professionnels de la région qui veulent être visibles sans y passer des semaines ni y laisser des milliers d’euros.</p>
+      <p>Nevixo, c’est <strong>{C['owner']}</strong>, développeur web installé {C['ville_au']}, sur le plateau Est de Rouen. Nous créons des sites pour les professionnels de la région qui veulent être visibles sans y passer des semaines ni y laisser des milliers d’euros.</p>
       <p>Vous parlez directement avec la personne qui construit votre site. Pas de commercial, pas de sous-traitance : <strong>un seul contact, du premier appel jusqu’après la mise en ligne.</strong></p>
       <p class="quote-line">Un bon site, c’est d’abord un site qui fait sonner votre téléphone.</p>
     </div>
