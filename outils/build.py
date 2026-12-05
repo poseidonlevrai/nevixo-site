@@ -171,7 +171,7 @@ def header(active):
     <nav class="nav-links" id="nav-links" aria-label="Navigation principale">{links}</nav>
     <div class="nav-cta">
       <a class="nav-tel" href="tel:{C['tel_intl']}">{I['phone']}{C['tel']}</a>
-      <a class="btn btn-ink" href="contact.html">Me contacter</a>
+      <a class="btn btn-ink" href="contact.html">Nous contacter</a>
       <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
     </div>
   </div>
@@ -233,13 +233,13 @@ FAQ = [
     ("Qu’est-ce qui est compris dans les 300 € ?",
      f"Le design sur mesure, l’adaptation mobile, tablette et ordinateur, le formulaire de contact, le plan d’accès Google Maps, le référencement local de base, le nom de domaine et l’hébergement, et la mise en ligne. Le détail exact est repris sur votre devis avant de commencer."),
     ("En combien de temps mon site est-il en ligne ?",
-     "Le site est créé en 5 jours ouvrés après notre rendez-vous. On le valide ensemble, puis je m’occupe de la mise en ligne."),
+     "Le site est créé en 5 jours ouvrés après notre rendez-vous. On le valide ensemble, puis nous nous occupons de la mise en ligne."),
     ("Je ne suis pas à l’aise avec l’informatique. C’est un problème ?",
-     "Pas du tout, c’est justement mon travail. Vous me donnez vos informations et vos photos si vous en avez, je m’occupe de tout le reste."),
+     "Pas du tout, c’est justement notre travail. Vous nous donnez vos informations et vos photos si vous en avez, nous nous occupons de tout le reste."),
     ("Et si j’ai besoin de plus qu’un site vitrine ?",
-     "Pages supplémentaires, réservation en ligne, boutique… Décrivez-moi votre projet : je vous prépare un <a href=\"contact.html?objet=devis\">devis gratuit</a> et sans engagement."),
+     "Pages supplémentaires, réservation en ligne, boutique… Décrivez-nous votre projet : nous vous préparons un <a href=\"contact.html?objet=devis\">devis gratuit</a> et sans engagement."),
     ("Vous vous déplacez ?",
-     f"Oui. Je suis basé au {C['ville']} et je me déplace en Normandie pour un premier rendez-vous. On peut aussi faire le point par téléphone ou en visio."),
+     f"Oui. Nous sommes basés au {C['ville']} et nous nous déplaçons en Normandie pour un premier rendez-vous. On peut aussi faire le point par téléphone ou en visio."),
     ("Est-ce que vous me garantissez la première place sur Google ?",
      "Non, et personne ne peut honnêtement le garantir. En revanche, votre site est construit dès le départ pour être bien compris par Google : titres, descriptions, informations locales, vitesse et mobile."),
 ]
@@ -271,14 +271,14 @@ def page_index():
     <div>
       <span class="eyebrow">Création de sites internet · {C['ville']}, Normandie</span>
       <h1>Votre commerce mérite d’être <span class="accent">trouvé</span> sur Google.</h1>
-      <p class="hero-lead">Je crée des sites internet professionnels pour les commerces et artisans normands. Livré en 5 jours ouvrés, <strong>un seul tarif : {C['prix']}&nbsp;€</strong>.</p>
+      <p class="hero-lead">Nous créons des sites internet professionnels pour les commerces et artisans normands. Livré en 5 jours ouvrés, <strong>un seul tarif : {C['prix']}&nbsp;€</strong>.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#offre">Voir l’offre à {C['prix']}&nbsp;€ {I['arrow']}</a>
         <a class="btn btn-ghost" href="contact.html?objet=devis">Demander un devis gratuit</a>
       </div>
       <div class="hero-meta">
         <span>{I['clock']}Livré en 5 jours ouvrés</span>
-        <span>{I['pin']}Je me déplace en Normandie</span>
+        <span>{I['pin']}Nous nous déplaçons en Normandie</span>
         <span>{I['check']}Prix fixe, annoncé d’avance</span>
       </div>
     </div>
@@ -337,7 +337,7 @@ def page_index():
       </div>
     </div>
     <div class="offer-more reveal">
-      <p><strong>Un projet plus large ?</strong> Pages supplémentaires, réservation en ligne, boutique… Je vous prépare un devis gratuit et sans engagement.</p>
+      <p><strong>Un projet plus large ?</strong> Pages supplémentaires, réservation en ligne, boutique… Nous vous préparons un devis gratuit et sans engagement.</p>
       <a class="btn btn-ghost" href="contact.html?objet=devis">Demander un devis gratuit {I['arrow']}</a>
     </div>
   </div>
@@ -347,12 +347,12 @@ def page_index():
   <div class="wrap">
     <div class="section-head reveal">
       <span class="sec-num">03 — La méthode</span>
-      <div><h2>De l’appel à la mise en ligne, <span class="accent">sans prise de tête.</span></h2><p>Vous n’avez rien de technique à faire. Je m’occupe de tout, et je reste joignable à chaque étape.</p></div>
+      <div><h2>De l’appel à la mise en ligne, <span class="accent">sans prise de tête.</span></h2><p>Vous n’avez rien de technique à faire. Nous nous occupons de tout, et nous restons joignables à chaque étape.</p></div>
     </div>
     <ol class="method">
       <li class="reveal"><span class="num">01</span><span class="when">15 minutes</span><h3>On échange</h3><p>Un appel ou un rendez-vous pour comprendre votre activité, vos clients et ce que vous voulez sur votre site.</p></li>
-      <li class="reveal"><span class="num">02</span><span class="when">5 jours ouvrés</span><h3>Je crée votre site</h3><p>Design, textes, mise en page mobile, référencement local : je construis votre site sur mesure.</p></li>
-      <li class="reveal"><span class="num">03</span><span class="when">Ensemble</span><h3>Vous validez</h3><p>On parcourt le site ensemble et j’ajuste ce qui doit l’être avant la mise en ligne.</p></li>
+      <li class="reveal"><span class="num">02</span><span class="when">5 jours ouvrés</span><h3>Nous créons votre site</h3><p>Design, textes, mise en page mobile, référencement local : nous construisons votre site sur mesure.</p></li>
+      <li class="reveal"><span class="num">03</span><span class="when">Ensemble</span><h3>Vous validez</h3><p>On parcourt le site ensemble et nous ajustons ce qui doit l’être avant la mise en ligne.</p></li>
       <li class="reveal"><span class="num">04</span><span class="when">Clé en main</span><h3>Mise en ligne</h3><p>Nom de domaine et hébergement pris en charge : votre site est en ligne, prêt à recevoir vos clients.</p></li>
     </ol>
   </div>
@@ -362,7 +362,7 @@ def page_index():
   <div class="wrap">
     <div class="section-head reveal">
       <span class="sec-num">04 — Maquettes</span>
-      <div><h2>Un aperçu de ce que je peux faire <span class="accent">pour vous.</span></h2></div>
+      <div><h2>Un aperçu de ce que nous pouvons faire <span class="accent">pour vous.</span></h2></div>
     </div>
     <article class="project reveal">
       <a class="project-media" href="{p['url']}" target="_blank" rel="noopener" aria-label="Voir la maquette {p['nom']} (nouvel onglet)">{devices(p)}</a>
@@ -393,9 +393,9 @@ def page_index():
       </ul>
     </aside>
     <div class="about-text reveal">
-      <span class="sec-num">05 — Qui suis-je</span>
+      <span class="sec-num">05 — Qui sommes-nous</span>
       <h2 style="margin-top:14px">Un interlocuteur unique, <span class="accent">près de chez vous.</span></h2>
-      <p>Je m’appelle <strong>{C['owner']}</strong>, développeur web freelance installé au {C['ville']}, sur le plateau Est de Rouen. Je crée des sites pour les professionnels de la région qui veulent être visibles sans y passer des semaines ni y laisser des milliers d’euros.</p>
+      <p>Nevixo, c’est <strong>{C['owner']}</strong>, développeur web installé au {C['ville']}, sur le plateau Est de Rouen. Nous créons des sites pour les professionnels de la région qui veulent être visibles sans y passer des semaines ni y laisser des milliers d’euros.</p>
       <p>Vous parlez directement avec la personne qui construit votre site. Pas de commercial, pas de sous-traitance : <strong>un seul contact, du premier appel jusqu’après la mise en ligne.</strong></p>
       <p class="quote-line">Un bon site, c’est d’abord un site qui fait sonner votre téléphone.</p>
     </div>
@@ -406,7 +406,7 @@ def page_index():
   <div class="wrap">
     <div class="section-head reveal">
       <span class="sec-num">06 — Questions</span>
-      <div><h2>Vos questions, <span class="accent">mes réponses.</span></h2></div>
+      <div><h2>Vos questions, <span class="accent">nos réponses.</span></h2></div>
     </div>
     <div class="faq reveal">{faq_html}</div>
   </div>
@@ -420,7 +420,7 @@ def page_index():
         <p>Parlons de votre commerce pendant 15 minutes. Sans engagement, et avec un devis gratuit si votre projet sort de l’offre à {C['prix']}&nbsp;€.</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-light" href="contact.html">Me contacter {I['arrow']}</a>
+        <a class="btn btn-light" href="contact.html">Nous contacter {I['arrow']}</a>
         <a class="btn btn-ghost" href="tel:{C['tel_intl']}">{I['phone']}{C['tel']}</a>
       </div>
     </div>
@@ -490,7 +490,7 @@ def page_contact():
   <div class="wrap">
     <span class="eyebrow">Contact &amp; devis gratuit</span>
     <h1>Parlons de <span class="accent">votre</span> commerce.</h1>
-    <p>Un message, un appel ou un WhatsApp : je vous réponds personnellement sous 48 h ouvrées.</p>
+    <p>Un message, un appel ou un WhatsApp : nous vous répondons personnellement sous 48 h ouvrées.</p>
   </div>
 </section>
 <section class="section" style="padding-top:clamp(40px,6vw,72px)">
@@ -503,11 +503,11 @@ def page_contact():
         <div class="c-card"><span class="ic">{I['pin']}</span><span><small>Basé à</small><strong>{C['cp']} {C['ville']}</strong></span></div>
         <div class="c-card"><span class="ic">{I['clock']}</span><span><small>Délai de réponse</small><strong>Sous 48 h ouvrées</strong></span></div>
       </div>
-      <p class="c-note"><strong>Je me déplace en Normandie</strong> pour un premier rendez-vous dans votre commerce. Le devis est gratuit et sans engagement.</p>
+      <p class="c-note"><strong>Nous nous déplaçons en Normandie</strong> pour un premier rendez-vous dans votre commerce. Le devis est gratuit et sans engagement.</p>
     </div>
 
     <form class="form" id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-      <h2>Écrivez-moi</h2>
+      <h2>Écrivez-nous</h2>
       <p>Les champs marqués <span style="color:var(--blue)">*</span> sont obligatoires.</p>
       <input type="hidden" name="form-name" value="contact">
       <p class="hp"><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
@@ -525,7 +525,7 @@ def page_contact():
             <option value="rdv">Prendre rendez-vous</option>
             <option value="autre">Autre</option>
           </select></div>
-        <div class="field full"><label for="message">Votre message <span class="req">*</span></label><textarea id="message" name="message" placeholder="Parlez-moi de votre activité et de ce que vous attendez de votre site." required></textarea><span class="err">Écrivez quelques mots sur votre projet.</span></div>
+        <div class="field full"><label for="message">Votre message <span class="req">*</span></label><textarea id="message" name="message" placeholder="Parlez-nous de votre activité et de ce que vous attendez de votre site." required></textarea><span class="err">Écrivez quelques mots sur votre projet.</span></div>
         <label class="consent"><input type="checkbox" name="consentement" value="oui" required><span>J’accepte que mes données soient utilisées pour répondre à ma demande, conformément à la <a href="confidentialite.html">politique de confidentialité</a>. <span style="color:var(--blue)">*</span></span></label>
       </div>
       <div class="form-foot">

@@ -90,7 +90,7 @@
       if (!r.ok) throw new Error('HTTP ' + r.status);
       form.reset();
       status.className = 'form-status ok';
-      status.textContent = 'Merci, votre message est bien parti. Je vous réponds sous 48 h ouvrées — Thomas.';
+      status.textContent = 'Merci, votre message est bien parti. Nous vous répondons sous 48 h ouvrées.';
     }).catch(function () {
       status.className = 'form-status ko';
       status.innerHTML = 'L’envoi automatique n’a pas fonctionné. Votre messagerie va s’ouvrir avec le message pré-rempli. Sinon : <a href="mailto:nevixo.web@gmail.com">nevixo.web@gmail.com</a> ou 06 49 58 18 55.';
