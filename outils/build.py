@@ -70,6 +70,26 @@ PROJETS = [
         ],
         "note": "Établissement fictif créé pour montrer notre savoir-faire.",
     },
+    {
+        "nom": "Mirabelle",
+        "secteur": "Épicerie fine & primeur",
+        "ville": "Établissement fictif",
+        "statut": "Maquette",
+        "url": "https://epicerie-mirabelle.netlify.app/",
+        "img_desktop": "assets/img/mirabelle-desktop.webp",
+        "img_desktop_fallback": "assets/img/mirabelle-desktop.jpg",
+        "img_mobile": "assets/img/mirabelle-mobile.webp",
+        "alt": "Page d’accueil de la maquette Mirabelle, épicerie fine et primeur",
+        "resume": "Une épicerie de quartier qui vend aussi en ligne : on fait le tour des rayons depuis son canapé, on remplit son panier, puis on choisit le retrait en boutique ou la livraison. Un univers solaire et gourmand, à l’opposé du garage.",
+        "features": [
+            "Boutique en ligne par rayons, avec panier",
+            "Retrait en boutique ou livraison locale",
+            "Arrivages et sélection de la semaine mis en avant",
+            "Barre d’actions fixe sur mobile : contact, itinéraire, panier",
+            "Bandeau cookies : tout refuser, tout accepter ou personnaliser",
+        ],
+        "note": "Établissement fictif : nom, produits, prix et coordonnées sont provisoires.",
+    },
 ]
 
 # ------------------------------------------------------------------ ICÔNES (style Lucide)
