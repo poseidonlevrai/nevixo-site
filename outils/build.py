@@ -13,6 +13,11 @@ CONFIG = {
     "site_url": "https://nevixo-normandie.netlify.app",
     "brand": "Nevixo",
     "owner": "Thomas Le Corre",
+    # Cofondateurs affichés sur le site (le premier est l'exploitant légal de la micro-entreprise)
+    "team": [
+        {"nom": "Thomas Le Corre", "init": "TL", "tel": "06 49 58 18 55", "tel_intl": "+33649581855"},
+        {"nom": "Raphael Prins", "init": "RP", "tel": "07 71 74 25 81", "tel_intl": "+33771742581"},
+    ],
     "statut": "Entrepreneur individuel (micro-entreprise)",
     "siret": "En cours d’immatriculation",
     "tva": "TVA non applicable, article 293 B du Code général des impôts",
@@ -123,7 +128,7 @@ def head(title, desc, path, extra_ld=None, noindex=False):
         "image": C["site_url"] + "/assets/img/og-nevixo.jpg",
         "telephone": C["tel_intl"],
         "email": C["email"],
-        "founder": {"@type": "Person", "name": C["owner"]},
+        "founder": [{"@type": "Person", "name": m["nom"], "telephone": m["tel_intl"]} for m in C["team"]],
         "address": {"@type": "PostalAddress", "addressLocality": C["ville"], "postalCode": C["cp"], "addressRegion": C["region"], "addressCountry": "FR"},
         "areaServed": [{"@type": "AdministrativeArea", "name": "Normandie"}, {"@type": "City", "name": "Rouen"}],
         "priceRange": f"{C['prix']} €",
@@ -196,7 +201,7 @@ def footer():
       </div>
       <div>
         <h4>Contact</h4>
-        <ul><li><a href="tel:{C['tel_intl']}">{C['tel']}</a></li><li><a href="mailto:{C['email']}">{C['email']}</a></li><li><a href="{C['wa']}" target="_blank" rel="noopener">WhatsApp</a></li><li>{C['cp']} {C['ville']}</li></ul>
+        <ul>{"".join(f'<li><a href="tel:{m["tel_intl"]}">{m["tel"]}</a> <span style="opacity:.6">· {m["nom"].split()[0]}</span></li>' for m in C["team"])}<li><a href="mailto:{C['email']}">{C['email']}</a></li><li><a href="{C['wa']}" target="_blank" rel="noopener">WhatsApp</a></li><li>{C['cp']} {C['ville']}</li></ul>
       </div>
       <div>
         <h4>Informations légales</h4>
@@ -383,21 +388,20 @@ def page_index():
 <section class="section" id="a-propos">
   <div class="wrap about">
     <aside class="about-card reveal">
-      <div class="mono" aria-hidden="true">TLC</div>
-      <h3>{C['owner']}</h3>
-      <p>Développeur web freelance · Fondateur de Nevixo</p>
+      <span class="sec-num" style="color:rgba(255,255,255,.55)">Les cofondateurs</span>
+      <div class="people">{"".join(f'<div class="person"><div class="mono" aria-hidden="true">{m["init"]}</div><div><h3>{m["nom"]}</h3><p>Cofondateur de Nevixo</p><a href="tel:{m["tel_intl"]}">{m["tel"]}</a></div></div>' for m in C["team"])}</div>
       <ul>
-        <li><span>Basé à</span><span>{C['ville']} ({C['cp']})</span></li>
+        <li><span>Basés à</span><span>{C['ville']} ({C['cp']})</span></li>
         <li><span>Zone</span><span>Normandie</span></li>
         <li><span>Réponse</span><span>Sous 48 h ouvrées</span></li>
-        <li><span>Contact</span><span>Direct, sans intermédiaire</span></li>
+        <li><span>Email</span><span>{C['email']}</span></li>
       </ul>
     </aside>
     <div class="about-text reveal">
       <span class="sec-num">05 — Qui sommes-nous</span>
-      <h2 style="margin-top:14px">Un interlocuteur unique, <span class="accent">près de chez vous.</span></h2>
-      <p>Nevixo, c’est <strong>{C['owner']}</strong>, développeur web installé {C['ville_au']}, sur le plateau Est de Rouen. Nous créons des sites pour les professionnels de la région qui veulent être visibles sans y passer des semaines ni y laisser des milliers d’euros.</p>
-      <p>Vous parlez directement avec la personne qui construit votre site. Pas de commercial, pas de sous-traitance : <strong>un seul contact, du premier appel jusqu’après la mise en ligne.</strong></p>
+      <h2 style="margin-top:14px">Deux fondateurs, <span class="accent">près de chez vous.</span></h2>
+      <p>Nevixo, c’est <strong>Thomas Le Corre</strong> et <strong>Raphael Prins</strong>, deux associés qui ont lancé le projet ensemble, {C['ville_au']}, sur le plateau Est de Rouen. Nous créons des sites pour les professionnels de la région qui veulent être visibles sans y passer des semaines ni y laisser des milliers d’euros.</p>
+      <p>Vous parlez directement avec ceux qui construisent votre site. Pas de commercial, pas d’intermédiaire : <strong>les deux fondateurs vous suivent du premier appel jusqu’après la mise en ligne.</strong></p>
       <p class="quote-line">Un bon site, c’est d’abord un site qui fait sonner votre téléphone.</p>
     </div>
   </div>
@@ -485,7 +489,7 @@ def page_maquettes():
 def page_contact():
     return head(
         "Contact et devis gratuit — Nevixo, création de sites au Mesnil-Esnard",
-        f"Contactez Thomas Le Corre (Nevixo) pour votre site internet à {C['prix']}&nbsp;€ ou un devis gratuit : {C['tel']}, {C['email']}. Réponse sous 48 h ouvrées. Le Mesnil-Esnard, Normandie.",
+        f"Contactez Nevixo (Thomas Le Corre et Raphael Prins) pour votre site internet à {C['prix']}&nbsp;€ ou un devis gratuit : {C['tel']}, {C['email']}. Réponse sous 48 h ouvrées. Le Mesnil-Esnard, Normandie.",
         "contact.html") + header("contact.html") + f"""
 <section class="page-hero">
   <div class="wrap">
@@ -498,10 +502,10 @@ def page_contact():
   <div class="wrap contact-grid">
     <div>
       <div class="contact-cards">
-        <a class="c-card" href="tel:{C['tel_intl']}"><span class="ic">{I['phone']}</span><span><small>Téléphone</small><strong>{C['tel']}</strong></span></a>
+{"".join(f'        <a class="c-card" href="tel:{m["tel_intl"]}"><span class="ic">{I["phone"]}</span><span><small>{m["nom"]}</small><strong>{m["tel"]}</strong></span></a>' for m in C["team"])}
         <a class="c-card" href="mailto:{C['email']}"><span class="ic">{I['mail']}</span><span><small>Email</small><strong>{C['email']}</strong></span></a>
         <a class="c-card" href="{C['wa']}" target="_blank" rel="noopener"><span class="ic">{I['chat']}</span><span><small>WhatsApp</small><strong>Écrire sur WhatsApp</strong></span></a>
-        <div class="c-card"><span class="ic">{I['pin']}</span><span><small>Basé à</small><strong>{C['cp']} {C['ville']}</strong></span></div>
+        <div class="c-card"><span class="ic">{I['pin']}</span><span><small>Basés à</small><strong>{C['cp']} {C['ville']}</strong></span></div>
         <div class="c-card"><span class="ic">{I['clock']}</span><span><small>Délai de réponse</small><strong>Sous 48 h ouvrées</strong></span></div>
       </div>
       <p class="c-note"><strong>Nous nous déplaçons en Normandie</strong> pour un premier rendez-vous dans votre commerce. Le devis est gratuit et sans engagement.</p>
@@ -586,7 +590,7 @@ def page_confidentialite():
         ("responsable", "Responsable du traitement", f"<p>{C['owner']} — Nevixo, {C['cp']} {C['ville']}. Contact : <a href=\"mailto:{C['email']}\">{C['email']}</a>.</p>"),
         ("donnees", "Données collectées", "<p>Uniquement les données que vous saisissez dans le formulaire de contact :</p><ul><li>prénom et nom, email (obligatoires) ;</li><li>téléphone, nom du commerce, ville (facultatifs) ;</li><li>l’objet et le contenu de votre message.</li></ul>"),
         ("finalites", "Pourquoi ces données ?", "<p>Pour répondre à votre demande, échanger sur votre projet et, si vous le souhaitez, établir un devis. Elles ne sont jamais revendues ni utilisées pour de la publicité.</p><p>Base légale : votre consentement (case à cocher du formulaire) et les mesures précontractuelles prises à votre demande.</p>"),
-        ("destinataires", "Qui y a accès ?", f"<p>Seul {C['owner']} a accès à vos données. Le formulaire est techniquement réceptionné par l’hébergeur du site, Netlify, Inc. (États-Unis), qui agit comme sous-traitant.</p>"),
+        ("destinataires", "Qui y a accès ?", f"<p>Seuls les deux cofondateurs de Nevixo, Thomas Le Corre et Raphael Prins, ont accès à vos données. Le formulaire est techniquement réceptionné par l’hébergeur du site, Netlify, Inc. (États-Unis), qui agit comme sous-traitant.</p>"),
         ("duree", "Durée de conservation", "<p>Vos données sont conservées le temps nécessaire au traitement de votre demande, puis au maximum 3 ans après notre dernier échange, sauf si une relation commerciale est engagée (les documents comptables sont alors conservés selon les durées légales).</p>"),
         ("droits", "Vos droits", f"<p>Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation, d’opposition et de portabilité de vos données, ainsi que du droit de retirer votre consentement à tout moment. Pour les exercer, écrivez à <a href=\"mailto:{C['email']}\">{C['email']}</a>.</p><p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL : <a href=\"https://www.cnil.fr\" target=\"_blank\" rel=\"noopener\">www.cnil.fr</a>.</p>"),
         ("cookies", "Cookies", "<p>Aucun cookie publicitaire ou de mesure d’audience n’est déposé sur votre appareil.</p>"),
