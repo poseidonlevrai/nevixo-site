@@ -96,6 +96,26 @@ PROJETS = [
         ],
         "note": "Établissement fictif : nom, produits, prix et coordonnées sont provisoires.",
     },
+    {
+        "nom": "Nacre",
+        "secteur": "Salon de coloration",
+        "ville": "Établissement fictif",
+        "statut": "Maquette",
+        "url": "https://nacre-rouen.netlify.app/",
+        "img_desktop": "assets/img/nacre-desktop.webp",
+        "img_desktop_fallback": "assets/img/nacre-desktop.jpg",
+        "img_mobile": "assets/img/nacre-mobile.webp",
+        "alt": "Page d’accueil de la maquette Nacre, atelier de coloration à Rouen",
+        "resume": "Un salon de coiffure-coloriste à l’allure de magazine de mode. Le site fonctionne comme un nuancier : le visiteur choisit une teinte de cheveux et tout le site en prend la couleur. Clair, élégant, à l’opposé des autres maquettes.",
+        "features": [
+            "Nuancier interactif : le site entier change de teinte",
+            "Mèches de cheveux animées qui suivent la souris",
+            "Comparateur avant / après à faire glisser",
+            "Carte des prestations et tarifs indicatifs",
+            "Réservation en ligne, horaires en direct, barre d’actions mobile",
+        ],
+        "note": "Établissement fictif créé pour montrer notre savoir-faire.",
+    },
 ]
 
 # ------------------------------------------------------------------ ICÔNES (style Lucide)
