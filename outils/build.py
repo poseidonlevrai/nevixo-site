@@ -118,6 +118,26 @@ PROJETS = [
         ],
         "note": "Établissement fictif créé pour montrer notre savoir-faire.",
     },
+    {
+        "nom": "Brumaire",
+        "secteur": "Restaurant de saison",
+        "ville": "Établissement fictif",
+        "statut": "Maquette",
+        "url": "https://brumaire-rouen.netlify.app/",
+        "img_desktop": "assets/img/brumaire-desktop.webp",
+        "img_desktop_fallback": "assets/img/brumaire-desktop.jpg",
+        "img_mobile": "assets/img/brumaire-mobile.webp",
+        "alt": "Page d’accueil de la maquette Brumaire, restaurant de saison à Rouen",
+        "resume": "Une table normande à l’ambiance feutrée, éclairée à la bougie. Le visiteur découvre le menu de saison temps par temps, voit d’où viennent les produits et réserve sa table en choisissant le jour, le service et l’heure.",
+        "features": [
+            "Menu de saison présenté plat par plat, avec l’origine des produits",
+            "Réservation : jour, service, heure et nombre de couverts",
+            "Statut « ouvert / fermé » et horaires midi et soir en direct",
+            "Galerie photo de la salle et de la cuisine",
+            "Boutons Réserver et Appeler fixes sur mobile",
+        ],
+        "note": "Établissement fictif : nom, carte, prix et coordonnées sont fictifs.",
+    },
 ]
 
 # ------------------------------------------------------------------ ICÔNES (style Lucide, classe .i)
@@ -471,7 +491,7 @@ def page_maquettes():
     <div class="card ph rv"><span class="big" aria-hidden="true">{n:02d}</span><div><h3>Prochaine réalisation, en préparation</h3><p>Un nouveau site arrive bientôt sur cette page. Et si c’était le vôtre ?</p></div><a class="btn a" href="contact.html?objet=site-300">Réserver ma place {I['arrow']}</a></div>""")
     return head(
         "Maquettes et réalisations — Nevixo, sites internet en Normandie",
-        "Découvrez les maquettes de sites internet créées par Nevixo pour les commerces et artisans de Normandie : garage, épicerie fine, salon de coloration et bientôt le vôtre.",
+        "Découvrez les maquettes de sites internet créées par Nevixo pour les commerces et artisans de Normandie : garage, épicerie fine, salon de coloration, restaurant et bientôt le vôtre.",
         "maquettes.html") + header("maquettes.html") + f"""
 <section class="phero layer"><div class="wrap rv">
   <span class="eyebrow">Maquettes &amp; réalisations</span>
