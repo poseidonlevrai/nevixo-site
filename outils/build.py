@@ -151,27 +151,11 @@ I = {
     "wa": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5c0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.9L0 24l6.3-1.6A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.6-8.4z"/></svg>',
 }
 
-# Le paysage de la vallée de la Seine, repris de l'outil Prospects
-SCENE = """<svg id="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
- <defs>
-  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset=".62" style="stop-color:var(--s2)"/><stop offset="1" style="stop-color:var(--s3)"/></linearGradient>
-  <radialGradient id="sun"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".12" stop-color="#fff3d8" stop-opacity=".9"/><stop offset=".4" style="stop-color:var(--s3)" stop-opacity=".55"/><stop offset="1" style="stop-color:var(--s3)" stop-opacity="0"/></radialGradient>
-  <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s3)"/><stop offset="1" style="stop-color:var(--s2)"/></linearGradient>
-  <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--h2)"/><stop offset="1" style="stop-color:var(--h3)"/></linearGradient>
- </defs>
- <rect width="1600" height="1000" fill="url(#sky)"/>
- <g class="stars" fill="#fff"><circle cx="120" cy="90" r="1.6"/><circle cx="260" cy="170" r="1.2"/><circle cx="420" cy="70" r="1.8"/><circle cx="610" cy="140" r="1.1"/><circle cx="760" cy="60" r="1.5"/><circle cx="930" cy="120" r="1.3"/><circle cx="1080" cy="50" r="1.7"/><circle cx="1230" cy="150" r="1.2"/><circle cx="1380" cy="80" r="1.6"/><circle cx="1520" cy="190" r="1.1"/><circle cx="340" cy="260" r="1"/><circle cx="1160" cy="260" r="1"/></g>
- <circle cx="1090" cy="505" r="420" fill="url(#sun)"/>
- <g fill="#fff"><path opacity=".22" d="M90 210c60-34 118-20 150-8 40-34 124-30 158 6 46-10 92 4 118 24H40c10-14 28-22 50-22z"/><path opacity=".16" d="M940 150c70-30 150-22 190 0 50-22 128-14 160 16 40-6 80 6 100 22H880c12-20 32-34 60-38z"/><path opacity=".25" d="M560 352c50-20 104-14 130 0 44-16 92-8 116 14H500c12-8 34-14 60-14z"/></g>
- <g class="hills"><path style="fill:var(--h1)" d="M0 560c140-54 262-46 380-18 130-52 270-40 392-4 150-34 290-30 430 6 140-40 270-36 398-8v440H0z"/>
- <g style="fill:var(--h2)" opacity=".9"><path d="M690 606v-60l8-10 8 10v60zM720 606v-78h10l8-16 8 16h10v78zM764 606v-92l5-10 4-118 1.5-26 1.5 26 4 118 5 10v92zM800 606v-52l9-12 9 12v52z"/><path d="M430 606v-28h30v-14l16-12 16 12v14h36v-18h28v18h44v-26l14-12 14 12v26h70v28zM820 606v-34h40v-16h26v16h48v-24l12-10 12 10v24h60v-14h34v14h52v34z"/></g>
- <path style="fill:var(--h2)" opacity=".72" d="M0 606c220-22 420-14 640-6 300-8 640-14 960 0v394H0z"/></g>
- <g class="hills"><path fill="url(#riv)" d="M1600 640c-300-14-560-8-760 14-210 24-320 62-250 104 90 52 380 46 520 104 90 38 60 96-40 138H640c60-40 40-86-90-118-190-46-330-96-240-168 90-70 420-98 1290-106z"/>
- <path fill="#fff" opacity=".5" d="M1010 646h170l-14 6h-130zM1040 662h120l-20 6h-80zM960 684h190l-30 7h-120zM800 716h180l-20 7H850zM620 766h150l40 8H650z"/>
- <path fill="url(#hl)" d="M1600 690c-180-22-330 0-420 38-70 32-10 60 60 92 110 50 130 110 60 180h300z"/>
- <path fill="url(#hl)" d="M0 660c150-20 280-6 340 30 40 26-40 60-60 96-26 50 60 84 170 116 90 26 110 62 60 98H0z"/></g>
- <g class="hills" style="fill:var(--h3)"><path d="M0 880c70-60 130-40 170-14 24-60 100-60 128-8 60-30 118 0 130 50 60-6 96 30 110 92v60H0z"/><path d="M1600 850c-50-40-110-20-134 18-40-46-110-30-126 26-60-16-110 20-116 60-30 4-50 24-56 46v60h432z"/></g>
-</svg>"""
+# La scène de fond : une rue commerçante (voir scene.py)
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from scene import SCENE
+
 
 NAV = [("index.html", "Accueil"), ("index.html#offre", "L’offre"), ("maquettes.html", "Maquettes"), ("contact.html", "Contact")]
 TEAM = C["team"]
@@ -222,8 +206,9 @@ def head(title, desc, path, extra_ld=None, noindex=False):
 
 def header(active, intro=False):
     links = "".join(f'<a href="{h}"{" class=\"cur\" aria-current=\"page\"" if h == active else ""}>{t}</a>' for h, t in NAV)
-    intro_html = '<div id="intro" aria-hidden="true"><b>Nevixo</b><span>vue sur la vallée, cap sur votre vitrine</span></div>' if intro else ""
-    return f"""<body>
+    intro_html = '<div id="intro" aria-hidden="true"><b>Nevixo</b><span>votre commerce, enfin visible en ligne</span></div>' if intro else ""
+    body_cls = "" if active == "index.html" else ' class="inner"'
+    return f"""<body{body_cls}>
 <a class="skip" href="#contenu">Aller au contenu</a>
 {SCENE}
 {intro_html}

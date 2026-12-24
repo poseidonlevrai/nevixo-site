@@ -1,8 +1,9 @@
 /* ==========================================================
    NEVIXO — même direction artistique que l'outil Prospects
    VOICE  : un atelier local, chaleureux et sérieux
-   IDEA   : la vue depuis le plateau Est, la vallée de la Seine derrière une vitre dépolie
-   PICTURE: le paysage dessiné (cathédrale, méandre, coteaux) + le cadran des 5 jours
+   IDEA   : une rue commerçante normande derrière une vitre dépolie ; au-dessus des boutiques,
+            les repères Google et les fenêtres de leurs futurs sites
+   PICTURE: la rue dessinée (stores, enseignes, vitrines qui s'allument le soir) + le cadran des 5 jours
    COLOUR : bleu #2563EB, encre #0E1220, verre clair ; ciel qui suit l'heure
    TYPE   : Space Grotesk · Instrument Sans · Instrument Serif italique
    ========================================================== */
@@ -25,6 +26,7 @@
 
 :root{
   color-scheme:light;
+  --win:rgba(225,236,255,.62);--lamp:#fff3c4;--glow:0;
   --acc:#2563eb;--acc2:#1a3fb8;--accS:#dce6fd;
   --s1:#23479f;--s2:#8fa6e4;--s3:#ffd3ac;--h1:#7d90cf;--h2:#48609f;--h3:#172a58;--side:rgba(13,26,66,.58);
   --ink:#0e1220;--soft:#434b62;--mute:#5d657c;
@@ -39,10 +41,10 @@
   transition:--s1 1.2s var(--e),--s2 1.2s var(--e),--s3 1.2s var(--e),--h1 1.2s var(--e),--h2 1.2s var(--e),--h3 1.2s var(--e),--side 1.2s var(--e);
 }
 /* Ambiances du ciel (le bleu Nevixo des boutons ne change jamais) */
-:root[data-t=aube]{--s1:#2f5d8f;--s2:#a9c9e6;--s3:#ffe2c2;--h1:#86a7c9;--h2:#4f7299;--h3:#1a3550}
-:root[data-t=crepuscule]{--s1:#6d3b62;--s2:#e88d74;--s3:#ffd9a0;--h1:#b9717a;--h2:#7d4358;--h3:#361d33;--side:rgba(74,24,36,.58)}
-:root[data-t=lagune]{--s1:#0d5563;--s2:#79c3bb;--s3:#fbe6b8;--h1:#62a6a2;--h2:#2f7475;--h3:#0c3439;--side:rgba(5,48,52,.6)}
-:root[data-t=nuit]{--s1:#050a1c;--s2:#152556;--s3:#4a4a86;--h1:#1c2a5a;--h2:#111c40;--h3:#060b1c;--side:rgba(6,10,24,.68)}
+:root[data-t=aube]{--win:rgba(255,236,214,.7);--glow:.35;--s1:#2f5d8f;--s2:#a9c9e6;--s3:#ffe2c2;--h1:#86a7c9;--h2:#4f7299;--h3:#1a3550}
+:root[data-t=crepuscule]{--win:#ffd38a;--lamp:#ffd38a;--glow:.8;--s1:#6d3b62;--s2:#e88d74;--s3:#ffd9a0;--h1:#b9717a;--h2:#7d4358;--h3:#361d33;--side:rgba(74,24,36,.58)}
+:root[data-t=lagune]{--win:rgba(226,248,244,.62);--s1:#0d5563;--s2:#79c3bb;--s3:#fbe6b8;--h1:#62a6a2;--h2:#2f7475;--h3:#0c3439;--side:rgba(5,48,52,.6)}
+:root[data-t=nuit]{--win:#ffc965;--lamp:#ffd27a;--glow:1;--s1:#050a1c;--s2:#152556;--s3:#4a4a86;--h1:#1c2a5a;--h2:#111c40;--h3:#060b1c;--side:rgba(6,10,24,.68)}
 
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
@@ -63,6 +65,16 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 #scene{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #scene .hills{transform:translateY(calc(var(--py,0) * 1px));will-change:transform}
 #scene .stars{opacity:0;transition:opacity 1.2s}
+#scene .glow{opacity:var(--glow);transition:opacity 1.2s}
+#scene .sign{font:600 15px var(--fd);letter-spacing:.12em;fill:#0e1220}
+#scene .float>g{animation:bob 6s ease-in-out infinite}
+#scene .float .b{animation-delay:-1.5s}#scene .float .c{animation-delay:-3s}#scene .float .d{animation-delay:-4.5s}
+#scene .float .win{animation-duration:8s}
+#scene .float .cur{animation:pt 7s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px)}}
+@media (max-width:700px){#scene .float{display:none}}
+.inner #scene .win,.inner #scene .cur{display:none}
+@keyframes pt{0%,100%{transform:translate(0,0)}40%{transform:translate(-60px,40px)}70%{transform:translate(30px,-20px)}}
 :root[data-t=nuit] #scene .stars{opacity:1}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
 .layer{position:relative;z-index:2}
@@ -111,12 +123,12 @@ body.intro .site-header,body.intro .layer{opacity:0}
 .btn.k{background:var(--ink);color:#fff;border-color:transparent}
 .btn.a{background:var(--acc);color:#fff;border-color:transparent}
 .btn.w{background:#fff;color:var(--ink);border:0}
-.btn.o{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.btn.o{background:rgba(10,18,50,.42);color:#fff;border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .btn.lg{min-height:54px;padding:0 26px;font-size:16.5px}
 
 /* ---------- Héros sur le paysage ---------- */
 .hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 56px;color:#fff;position:relative}
-.hero::before,.phero::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 80% at 18% 45%,rgba(8,16,48,.55),rgba(8,16,48,0) 70%);pointer-events:none;z-index:-1}
+.hero::before,.phero::before{content:"";position:absolute;inset:0;background:radial-gradient(75% 85% at 20% 45%,rgba(8,16,48,.66),rgba(8,16,48,.2) 60%,rgba(8,16,48,0) 80%);pointer-events:none;z-index:-1}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 14px var(--fd);letter-spacing:.02em;padding:7px 14px 7px 10px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:#5fe39a;box-shadow:0 0 10px #5fe39a}
@@ -126,7 +138,7 @@ body.intro .site-header,body.intro .layer{opacity:0}
 .lead strong{color:#fff;font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .ticks{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:28px}
-.ticks span{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:500;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
+.ticks span{display:inline-flex;align-items:center;gap:7px;font-size:14.5px;font-weight:500;padding:6px 12px;border-radius:99px;background:rgba(10,18,50,.42);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .ticks svg{width:15px;height:15px}
 @media (max-width:920px){.hero-grid{grid-template-columns:minmax(0,1fr)}.hero{min-height:auto;padding-top:116px}}
 
