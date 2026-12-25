@@ -58,6 +58,26 @@ PROJETS = [
         "note": "Établissement fictif : nom, tarifs et coordonnées sont inventés.",
     },
     {
+        "nom": "À Blanc",
+        "secteur": "Pâtisserie",
+        "ville": "Établissement fictif",
+        "statut": "Maquette",
+        "url": "https://a-blanc-rouen.netlify.app/",
+        "img_desktop": "assets/img/ablanc-desktop.webp",
+        "img_desktop_fallback": "assets/img/ablanc-desktop.jpg",
+        "img_mobile": "assets/img/ablanc-mobile.webp",
+        "alt": "Page d’accueil de la maquette À Blanc, pâtisserie à Rouen, avec des gâteaux blancs en 3D",
+        "resume": "Cinq gâteaux en 3D, blancs comme du plâtre. En faisant défiler la page, le glaçage coule, la couleur arrive et le gâteau s’ouvre pour montrer ses couches. Le visiteur compose ensuite sa boîte et choisit son jour de retrait.",
+        "features": [
+            "Gâteaux en 3D : glaçage qui coule et vue en coupe",
+            "Boîte à composer, avec le total en direct",
+            "Gâteau sur mesure selon le nombre d’invités",
+            "Prix et allergènes affichés pour chaque gâteau",
+            "Boutons Appeler et Ma boîte fixes sur mobile",
+        ],
+        "note": "Établissement fictif : nom, gâteaux, prix et coordonnées sont inventés.",
+    },
+    {
         "nom": "Atelier Nevixo",
         "secteur": "Site vitrine",
         "ville": "Design & animations",
@@ -508,7 +528,7 @@ def page_maquettes():
     <div class="card ph rv"><span class="big" aria-hidden="true">{n:02d}</span><div><h3>Prochaine réalisation, en préparation</h3><p>Un nouveau site arrive bientôt sur cette page. Et si c’était le vôtre ?</p></div><a class="btn a" href="contact.html?objet=site-300">Réserver ma place {I['arrow']}</a></div>""")
     return head(
         "Maquettes et réalisations — Nevixo, sites internet en Normandie",
-        "Découvrez les maquettes de sites internet créées par Nevixo pour les commerces et artisans de Normandie : plombier, garage, épicerie fine, salon de coloration, restaurant et bientôt le vôtre.",
+        "Découvrez les maquettes de sites internet créées par Nevixo pour les commerces et artisans de Normandie : plombier, pâtisserie, garage, épicerie fine, salon de coloration, restaurant et bientôt le vôtre.",
         "maquettes.html") + header("maquettes.html") + f"""
 <section class="phero layer"><div class="wrap rv">
   <span class="eyebrow">Maquettes &amp; réalisations</span>
