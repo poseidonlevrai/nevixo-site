@@ -31,8 +31,7 @@ CONFIG = {
     "wa": "https://wa.me/33649581855",
     "prix": 300,
     "abo": 15,
-    "places_lancement": 3,
-    "maj": "24 décembre 2026",
+    "maj": "25 décembre 2026",
 }
 C = CONFIG
 
@@ -258,7 +257,7 @@ def footer():
     <div class="ftop">
       <div>
         <a class="logo" href="index.html"><i>{I['logo']}</i>Nevixo</a>
-        <p class="ftag">Des sites internet clairs et efficaces pour les commerces et artisans de Normandie. Création à {C['prix']}&nbsp;€.</p>
+        <p class="ftag">Des sites internet clairs et efficaces pour les commerces et artisans de Normandie. {C['prix']}&nbsp;€ la création, puis {C['abo']}&nbsp;€ par mois.</p>
       </div>
       <div><h4>Le site</h4><ul><li><a href="index.html">Accueil</a></li><li><a href="index.html#offre">L’offre</a></li><li><a href="maquettes.html">Maquettes</a></li><li><a href="index.html#faq">Questions fréquentes</a></li><li><a href="contact.html">Contact &amp; devis</a></li></ul></div>
       <div><h4>Contact</h4><ul>{phones}<li><a href="mailto:{C['email']}">{C['email']}</a></li><li><a href="{C['wa']}" target="_blank" rel="noopener">WhatsApp</a></li><li>{C['cp']} {C['ville']}</li></ul></div>
@@ -288,15 +287,15 @@ FAQ = [
     ("Qu’est-ce qui est compris dans les 300 € ?",
      "Un site vitrine jusqu’à 5 pages, au design sur mesure, adapté au mobile, à la tablette et à l’ordinateur, avec formulaire de contact, bouton d’appel, plan d’accès et référencement local de base. Deux séries de modifications sont prévues avant la mise en ligne. Le détail exact est repris sur votre devis."),
     ("Et les 15 € par mois, c’est pour quoi ?",
-     "L’hébergement, le renouvellement du nom de domaine à votre nom, une adresse e-mail professionnelle, les sauvegardes, jusqu’à 30 minutes de petites modifications par mois et l’assistance par téléphone ou WhatsApp. Pour nos 3 premiers clients, la première année est offerte, sans abonnement."),
+     "L’hébergement, le nom de domaine enregistré à votre nom, une adresse e-mail professionnelle, les sauvegardes, jusqu’à 30 minutes de petites modifications par mois et l’assistance par téléphone ou WhatsApp."),
     ("Je suis engagé combien de temps ?",
-     "L’abonnement court sur 12 mois à partir de la mise en ligne. Ensuite, on fait le point : on continue, ou vous arrêtez sans frais avec un mois de préavis. Votre nom de domaine reste à votre nom et nous vous remettons les fichiers du site."),
+     "L’abonnement démarre à la mise en ligne, pour 12 mois. Ensuite, on fait le point : on continue, ou vous arrêtez sans frais avec un mois de préavis. Votre nom de domaine reste à votre nom et nous vous remettons les fichiers du site."),
     ("En combien de temps mon site est-il en ligne ?",
      "Le site est créé en 5 jours ouvrés après notre rendez-vous de lancement, une fois vos contenus reçus. On le valide ensemble, puis nous nous occupons de la mise en ligne."),
     ("Je ne suis pas à l’aise avec l’informatique. C’est un problème ?",
      "Pas du tout, c’est justement notre travail. Vous nous donnez vos informations et vos photos si vous en avez, nous nous occupons de tout le reste."),
     ("Comment se passe le paiement ?",
-     "En deux fois, par virement : 150 € à la signature du devis, 150 € à la mise en ligne."),
+     "La création se règle en deux fois, par virement : 150 € à la signature du devis, 150 € à la mise en ligne. L’abonnement de 15 € par mois commence à la mise en ligne."),
     ("Et si j’ai besoin de plus qu’un site vitrine ?",
      "Pages supplémentaires, réservation en ligne, boutique… Décrivez-nous votre projet : nous vous préparons un <a href=\"contact.html?objet=devis\">devis gratuit</a> et sans engagement."),
     ("Vous vous déplacez ?",
@@ -327,24 +326,24 @@ def page_index():
         (I["hourglass"], "Livré en 5 jours ouvrés", "Après le rendez-vous de lancement, une fois vos contenus reçus."),
     ]
     inc_html = "".join(f'<li><span class="ic">{i}</span><div><strong>{a}</strong><span>{b}</span></div></li>' for i, a, b in inc)
-    abo = ["Hébergement sécurisé et sauvegardes", "Nom de domaine renouvelé, à votre nom", "Une adresse e-mail professionnelle",
+    abo = ["Hébergement sécurisé et sauvegardes", "Nom de domaine compris, à votre nom", "Une adresse e-mail professionnelle",
            "Jusqu’à 30 min de modifications par mois", "Assistance téléphone ou WhatsApp sous 48 h"]
     abo_html = "".join(f"<li>{I['check']}<span>{x}</span></li>" for x in abo)
-    lanc = ["Le site complet, prêt à être trouvé", "Domaine, hébergement et e-mail offerts la 1re année", "Aucun abonnement la première année",
-            "Au bout d’un an : 15 €/mois ou arrêt sans frais"]
-    lanc_html = "".join(f"<li>{I['check']}<span>{x}</span></li>" for x in lanc)
+    crea = ["150 € à la signature, 150 € à la mise en ligne", "En ligne en 5 jours ouvrés, une fois vos contenus reçus",
+            "Le site vous appartient une fois payé", "Devis gratuit avant de commencer"]
+    crea_html = "".join(f"<li>{I['check']}<span>{x}</span></li>" for x in crea)
     rail = "".join(f"""<a class="card mq rv" href="{p['url']}" target="_blank" rel="noopener">{frame(p)}<div><span class="chip b">{p['statut']}</span> <span class="chip">{p['secteur']}</span><h3 style="margin-top:12px">{p['nom']}</h3><p class="sub">Voir le site {I['ext']}</p></div></a>""" for p in PROJETS)
     people = "".join(f"""<div class="card rv"><div class="person"><span class="av" aria-hidden="true">{m['init']}</span><div><h3>{m['nom']}</h3><p class="sub">Cofondateur de Nevixo</p><a href="tel:{m['tel_intl']}">{m['tel']}</a></div></div></div>""" for m in TEAM)
     return head(
         "Nevixo — Création de site internet à 300 € pour commerces en Normandie",
-        f"Site internet professionnel pour commerces et artisans normands : design sur mesure, mobile, référencement local. Livré en 5 jours ouvrés, création à {C['prix']} €. Basé au Mesnil-Esnard.",
+        f"Site internet professionnel pour commerces et artisans normands : design sur mesure, mobile, référencement local. Livré en 5 jours ouvrés : {C['prix']} € puis {C['abo']} €/mois. Basé au Mesnil-Esnard.",
         "index.html", [faq_ld]) + header("index.html", intro=True) + f"""
 <section class="hero layer">
   <div class="wrap hero-grid">
     <div class="rv">
       <span class="eyebrow">Création de sites internet · {C['ville']}, Normandie</span>
       <h1>Votre commerce mérite d’être <em>trouvé</em> sur Google.</h1>
-      <p class="lead">Nous créons des sites internet professionnels pour les commerces et artisans normands. Livrés en 5 jours ouvrés, <strong>{C['prix']}&nbsp;€ la création</strong>, offerte sans abonnement la première année pour nos {C['places_lancement']} premiers clients.</p>
+      <p class="lead">Nous créons des sites internet professionnels pour les commerces et artisans normands. Livrés en 5 jours ouvrés, <strong>{C['prix']}&nbsp;€ la création, puis {C['abo']}&nbsp;€ par mois</strong> tout compris.</p>
       <div class="cta">
         <a class="btn w lg" href="#offre">Voir l’offre {I['arrow']}</a>
         <a class="btn o lg" href="contact.html?objet=devis">Demander un devis gratuit</a>
@@ -353,11 +352,11 @@ def page_index():
     </div>
     <div class="card blue hcard rv">
       <div>
-        <span class="chip">Offre de lancement</span>
+        <span class="chip">Notre offre</span>
         <h2 style="margin-top:14px">Votre site en ligne en <em>une semaine</em></h2>
         <p>Un rendez-vous, cinq jours de création, et votre commerce a enfin sa vitrine sur Google.</p>
         <div class="price-row"><span class="roll" data-roll="{C['prix']}">{C['prix']}</span><span style="font:600 26px var(--fd);margin-bottom:4px">€</span></div>
-        <p class="sub" style="margin:6px 0 0">la création, en deux fois</p>
+        <p class="sub" style="margin:6px 0 0">la création, puis {C['abo']}&nbsp;€ par mois</p>
       </div>
       <div class="dial"><svg viewBox="0 0 220 220" data-dial></svg><div><span class="big" data-roll="5">5</span><span>jours ouvrés<br>pour être en ligne</span></div></div>
     </div>
@@ -386,24 +385,22 @@ def page_index():
     <div class="head rv"><span class="k">02 — L’offre</span><div><h2>Un prix simple, <em>sans surprise.</em></h2><p>Une création à prix fixe, puis un petit abonnement pour que votre site reste en ligne, à jour et suivi.</p></div></div>
     <div class="gr">
       <div class="card blue offer c6 rv">
-        <span class="chip">Lancement · {C['places_lancement']} premiers clients</span>
-        <h3>Le site, et la première année offerte</h3>
+        <span class="chip">1. La création</span>
+        <h3>Votre site, conçu sur mesure</h3>
         <div class="price"><span class="roll" data-roll="{C['prix']}">{C['prix']}</span><b>€</b><small>une seule fois</small></div>
         <p class="sub">{C['tva']}</p>
-        <ul>{lanc_html}</ul>
-        <a class="btn w" href="contact.html?objet=site-300">Réserver une des {C['places_lancement']} places {I['arrow']}</a>
+        <ul>{crea_html}</ul>
+        <a class="btn w" href="contact.html?objet=site-300">Je veux mon site {I['arrow']}</a>
       </div>
       <div class="card offer c6 rv">
-        <span class="chip b">À partir du 4e client</span>
-        <h3>Le site, puis l’abonnement tout compris</h3>
-        <div class="price"><span class="roll" data-roll="{C['prix']}">{C['prix']}</span><b>€</b><small>la création</small></div>
-        <p class="plus">+ <span class="roll" data-roll="{C['abo']}">{C['abo']}</span>&nbsp;€ <span style="font:500 16px var(--fd);color:var(--mute)">par mois</span></p>
+        <span class="chip b">2. L’abonnement</span>
+        <h3>Votre site en ligne, à jour et suivi</h3>
+        <div class="price"><span class="roll" data-roll="{C['abo']}">{C['abo']}</span><b>€</b><small>par mois, dès la mise en ligne</small></div>
         <ul>{abo_html}</ul>
-        <p class="sub" style="margin-bottom:18px">Engagement de 12 mois à la mise en ligne, puis on fait le point chaque année : vous continuez ou vous arrêtez sans frais.</p>
-        <a class="btn k" href="contact.html?objet=site-300">Je veux mon site {I['arrow']}</a>
+        <p class="sub">Engagement de 12 mois à partir de la mise en ligne, puis on fait le point chaque année : vous continuez ou vous arrêtez sans frais, avec un mois de préavis.</p>
       </div>
       <div class="card c12 rv"><h3 style="font-size:22px;margin-bottom:6px">Compris dans la création</h3><ul class="inc">{inc_html}</ul></div>
-      <div class="card c12 more rv"><p><strong>Paiement en deux fois :</strong> 150 € à la signature, 150 € à la mise en ligne. <strong>Un projet plus large ?</strong> Pages supplémentaires, réservation en ligne, boutique : nous vous préparons un devis gratuit.</p><a class="btn" href="contact.html?objet=devis">Demander un devis gratuit {I['arrow']}</a></div>
+      <div class="card c12 more rv"><p><strong>Un projet plus large ?</strong> Pages supplémentaires, réservation en ligne, boutique : nous vous préparons un devis gratuit.</p><a class="btn" href="contact.html?objet=devis">Demander un devis gratuit {I['arrow']}</a></div>
     </div>
   </div>
 </section>
@@ -420,7 +417,7 @@ def page_index():
       <li class="card step rv"><span class="n">01</span><span class="chip b" style="margin-left:10px;vertical-align:super">15 minutes</span><h3>On échange</h3><p>Un appel ou un rendez-vous pour comprendre votre activité, vos clients et ce que vous voulez sur votre site.</p></li>
       <li class="card step rv"><span class="n">02</span><span class="chip b" style="margin-left:10px;vertical-align:super">5 jours ouvrés</span><h3>Nous créons votre site</h3><p>Design, textes, mise en page mobile, référencement local : nous construisons votre site sur mesure.</p></li>
       <li class="card step rv"><span class="n">03</span><span class="chip b" style="margin-left:10px;vertical-align:super">Ensemble</span><h3>Vous validez</h3><p>On parcourt le site ensemble et nous ajustons ce qui doit l’être, en deux séries de modifications.</p></li>
-      <li class="card step rv"><span class="n">04</span><span class="chip b" style="margin-left:10px;vertical-align:super">Clé en main</span><h3>Mise en ligne</h3><p>Nom de domaine, hébergement et adresse e-mail pris en charge : votre site est prêt à recevoir vos clients.</p></li>
+      <li class="card step rv"><span class="n">04</span><span class="chip b" style="margin-left:10px;vertical-align:super">Clé en main</span><h3>Mise en ligne</h3><p>Nom de domaine, hébergement et adresse e-mail compris dans l’abonnement : votre site est prêt à recevoir vos clients.</p></li>
     </ol>
   </div>
 </section>
@@ -501,7 +498,7 @@ def page_maquettes():
 <div class="sheet">
 <section class="sec"><div class="wrap plist">{''.join(items)}</div></section>
 <section class="sec"><div class="wrap">
-  <div class="card blue ctab rv"><div><h2>Votre commerce, <em>ici</em>, le mois prochain ?</h2><p>Un site sur mesure à {C['prix']}&nbsp;€, livré en 5 jours ouvrés après notre rendez-vous.</p></div><div class="cta"><a class="btn w lg" href="contact.html?objet=site-300">Je veux mon site {I['arrow']}</a><a class="btn o lg" href="index.html#offre">Voir l’offre</a></div></div>
+  <div class="card blue ctab rv"><div><h2>Votre commerce, <em>ici</em>, le mois prochain ?</h2><p>Un site sur mesure à {C['prix']}&nbsp;€, puis {C['abo']}&nbsp;€ par mois, livré en 5 jours ouvrés après notre rendez-vous.</p></div><div class="cta"><a class="btn w lg" href="contact.html?objet=site-300">Je veux mon site {I['arrow']}</a><a class="btn o lg" href="index.html#offre">Voir l’offre</a></div></div>
 </div></section>
 </div>
 """ + footer()
@@ -544,7 +541,7 @@ def page_contact():
       <div class="field"><label for="ville">Ville <span class="opt">(facultatif)</span></label><input class="fi" id="ville" name="ville" autocomplete="address-level2"></div>
       <div class="field"><label for="objet">Votre demande <span class="req">*</span></label>
         <select class="fi" id="objet" name="objet" required>
-          <option value="site-300">Je veux mon site à {C['prix']} €</option>
+          <option value="site-300">Je veux mon site ({C['prix']} € puis {C['abo']} €/mois)</option>
           <option value="devis">Demander un devis gratuit</option>
           <option value="question">Poser une question</option>
           <option value="rdv">Prendre rendez-vous</option>
@@ -618,8 +615,7 @@ def page_cgv():
         ("prestataire", "Prestataire", IDCARD),
         ("objet", "Objet", "<p>Les présentes conditions générales de vente encadrent les prestations de création de sites internet et d’hébergement proposées par Nevixo à des clients professionnels (commerçants, artisans, indépendants, entreprises).</p>"),
         ("creation", "Création du site", f"<p>La création d’un site internet vitrine est proposée au prix fixe de {C['prix']}&nbsp;€. Elle comprend jusqu’à 5 pages (hors mentions légales et politique de confidentialité), un design personnalisé, l’adaptation mobile, tablette et ordinateur, un formulaire de contact, un bouton d’appel, un plan d’accès, le référencement local de base et deux séries de modifications avant la mise en ligne. Le site ne comprend pas de vente en ligne.</p><p>Le contenu précis de la prestation est détaillé sur le devis remis au client. Toute demande dépassant cette offre fait l’objet d’un devis gratuit distinct.</p>"),
-        ("abonnement", "Abonnement hébergement et suivi", f"<p>L’abonnement de {C['abo']}&nbsp;€ par mois comprend l’hébergement, le renouvellement du nom de domaine au nom du client, une adresse e-mail professionnelle, les sauvegardes, jusqu’à 30 minutes de petites modifications par mois (non cumulables) et l’assistance par téléphone ou WhatsApp sous 48 heures ouvrées.</p><p>Il est souscrit pour 12 mois à compter de la mise en ligne. À chaque échéance annuelle, le client peut le poursuivre pour 12 mois ou l’arrêter sans frais, avec un préavis d’un mois. À l’arrêt, le nom de domaine reste au nom du client et Nevixo lui remet les fichiers du site.</p>"),
-        ("lancement", "Offre de lancement", f"<p>Pour les {C['places_lancement']} premiers clients, le nom de domaine, l’hébergement et l’adresse e-mail sont offerts pendant la première année, sans abonnement. Au terme de cette année, le client choisit de souscrire l’abonnement ou d’arrêter sans frais. Les conditions de l’offre sont reprises sur le devis.</p>"),
+        ("abonnement", "Abonnement hébergement et suivi", f"<p>L’abonnement de {C['abo']}&nbsp;€ par mois comprend l’hébergement, le nom de domaine enregistré et renouvelé au nom du client, une adresse e-mail professionnelle, les sauvegardes, jusqu’à 30 minutes de petites modifications par mois (non cumulables) et l’assistance par téléphone ou WhatsApp sous 48 heures ouvrées.</p><p>Il est souscrit avec la création du site, pour 12 mois à compter de la mise en ligne, et payable chaque mois. À chaque échéance annuelle, le client peut le poursuivre pour 12 mois ou l’arrêter sans frais, avec un préavis d’un mois. À l’arrêt, le nom de domaine reste au nom du client et Nevixo lui remet les fichiers du site.</p>"),
         ("prix", "Prix", f"<p>Les prix sont indiqués en euros. {C['tva']}.</p>"),
         ("commande", "Commande", "<p>La commande est ferme à l’acceptation écrite du devis par le client (signature ou accord par e-mail).</p>"),
         ("delais", "Délais", "<p>Le site est livré en 5 jours ouvrés après le rendez-vous de lancement, sous réserve que le client ait transmis les informations et contenus nécessaires (textes, photos, coordonnées). Un retard dans leur transmission décale d’autant la livraison.</p>"),
