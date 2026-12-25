@@ -38,6 +38,26 @@ C = CONFIG
 # Projets affichés sur la page « Maquettes ». Ajouter un dict pour un nouveau site.
 PROJETS = [
     {
+        "nom": "Tempéré",
+        "secteur": "Plombier-chauffagiste",
+        "ville": "Établissement fictif",
+        "statut": "Maquette",
+        "url": "https://tempere-demo.netlify.app/",
+        "img_desktop": "assets/img/tempere-desktop.webp",
+        "img_desktop_fallback": "assets/img/tempere-desktop.jpg",
+        "img_mobile": "assets/img/tempere-mobile.webp",
+        "alt": "Page d’accueil de la maquette Tempéré, plombier-chauffagiste à Rouen, avec une maison en 3D",
+        "resume": "Une maison normande en 3D, ouverte comme une maison de poupée. Le visiteur suit l’eau de pièce en pièce, et chaque pièce présente un service : dépannage, rénovation, eau chaude, chauffage. En cas de fuite, les bons gestes et le bouton d’appel sont tout de suite là.",
+        "features": [
+            "Maison en 3D à visiter : une pièce, un service",
+            "Thermostat à tourner, avec un conseil pour chaque température",
+            "Fuite d’eau : les trois bons gestes avant d’appeler",
+            "Demande de devis en trois réponses",
+            "Boutons Appeler et Devis fixes sur mobile",
+        ],
+        "note": "Établissement fictif : nom, tarifs et coordonnées sont inventés.",
+    },
+    {
         "nom": "Atelier Nevixo",
         "secteur": "Site vitrine",
         "ville": "Design & animations",
@@ -488,7 +508,7 @@ def page_maquettes():
     <div class="card ph rv"><span class="big" aria-hidden="true">{n:02d}</span><div><h3>Prochaine réalisation, en préparation</h3><p>Un nouveau site arrive bientôt sur cette page. Et si c’était le vôtre ?</p></div><a class="btn a" href="contact.html?objet=site-300">Réserver ma place {I['arrow']}</a></div>""")
     return head(
         "Maquettes et réalisations — Nevixo, sites internet en Normandie",
-        "Découvrez les maquettes de sites internet créées par Nevixo pour les commerces et artisans de Normandie : garage, épicerie fine, salon de coloration, restaurant et bientôt le vôtre.",
+        "Découvrez les maquettes de sites internet créées par Nevixo pour les commerces et artisans de Normandie : plombier, garage, épicerie fine, salon de coloration, restaurant et bientôt le vôtre.",
         "maquettes.html") + header("maquettes.html") + f"""
 <section class="phero layer"><div class="wrap rv">
   <span class="eyebrow">Maquettes &amp; réalisations</span>
